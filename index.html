@@ -35,7 +35,6 @@
       margin-bottom:1.5rem;
     }
     .logo-text .primary {color:#0f2d55;} /* azul oscuro */
-    .logo-text .accent {color:#4caf50;}  /* verde */
     .logo-text .sub {color:#4caf50; font-size:1rem; font-weight:600; display:block; margin-top:.3rem; letter-spacing:2px;}
   </style>
 </head>
@@ -55,7 +54,16 @@
         </ul>
         <p>Estamos organizando el primer evento y queremos que seas de los primeros en enterarte.</p>
 
-        <form id="leadForm">
+        <form action="https://formsubmit.co/contacto@haulistiktrainingmarket.com" method="POST">
+          <!-- Configuración FormSubmit -->
+          <input type="hidden" name="_subject" value="Nuevo lead — Fútbol & Network">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <!-- Autorespuesta automática al usuario -->
+          <input type="hidden" name="_autoresponse" value="¡Gracias por registrarte en HAULISTIK Fútbol & Network! Te contactaremos pronto con las fechas y detalles del evento.">
+          <!-- Redirección tras éxito -->
+          <input type="hidden" name="_next" value="https://tu-dominio.vercel.app/gracias.html">
+
           <div>
             <label for="email">Email</label>
             <input type="email" id="email" name="email" placeholder="tu@email.com" />
@@ -66,30 +74,8 @@
           </div>
           <button type="submit">Quiero ser de los primeros en ser contactado</button>
         </form>
-        <p id="notice"></p>
       </div>
     </div>
   </div>
-
-  <script>
-    const form = document.getElementById('leadForm');
-    const notice = document.getElementById('notice');
-
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(form).entries());
-
-      if(!data.email && !data.phone){
-        notice.textContent = "Por favor, deja tu email o tu número de móvil para poder contactarte.";
-        notice.style.color = "#f87171";
-        return;
-      }
-
-      console.log('Datos capturados:', data);
-      form.reset();
-      notice.textContent = "¡Gracias! Te contactaremos pronto para el evento.";
-      notice.style.color = "#22c55e";
-    });
-  </script>
 </body>
 </html>
