@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fútbol con Retos, Ranking y Networking — Únete</title>
+  <meta name="description" content="Sesiones de fútbol con retos, ranking en vivo y networking after match. Apúntate para ser de los primeros en enterarte." />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin:0; 
+      padding:0; 
+      background: url('https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed; 
+      background-size: cover;
+      color:#fff;
+    }
+    .overlay {
+      background: rgba(11,16,32,0.8);
+      min-height: 100vh;
+    }
+    .container {max-width: 800px; margin: auto; padding: 2rem; text-align:center;}
+    h1 {font-size: 2rem; line-height:1.2;}
+    p {color:#cbd5e1;}
+    ul {margin:1rem 0; padding-left: 1.2rem; text-align:left;}
+    ul li {margin-bottom: .5rem;}
+    form {margin-top:1.5rem; display:grid; gap:1rem; text-align:left;}
+    label {display:block; margin-bottom:.3rem; font-weight:bold;}
+    input {width:100%; padding:.7rem; border-radius:.5rem; border:1px solid #ccc;}
+    button {padding:.9rem 1.2rem; background:#22c55e; border:none; border-radius:.5rem; font-weight:bold; cursor:pointer;}
+    button:hover {background:#16a34a;}
+    .card {background:rgba(0,0,0,0.7); padding:1.5rem; border-radius:1rem; text-align:left;}
+    .logo-text {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom:1.5rem;
+    }
+    .logo-text .primary {color:#0f2d55;} /* azul oscuro */
+    .logo-text .accent {color:#4caf50;}  /* verde */
+    .logo-text .sub {color:#4caf50; font-size:1rem; font-weight:600; display:block; margin-top:.3rem; letter-spacing:2px;}
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="container">
+      <div class="logo-text">
+        <span class="primary">HAULISTIK</span>
+        <span class="sub">HOLISTIC TRAINING</span>
+      </div>
+      <div class="card">
+        <h1>¿Te interesaría asistir a nuestras sesiones de Fútbol con retos, ranking y networking after match?</h1>
+        <ul>
+          <li>⚽ Mini-entrenamiento divertido con retos gamificados (30 min).</li>
+          <li>🔥 Pachanguita para disfrutar y competir (40 min).</li>
+          <li>🥤 After match con networking, fruta y bebidas para recargar (20 min).</li>
+        </ul>
+        <p>Estamos organizando el primer evento y queremos que seas de los primeros en enterarte.</p>
+
+        <form id="leadForm">
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" />
+          </div>
+          <div>
+            <label for="phone">Móvil (opcional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="Tu número de móvil" />
+          </div>
+          <button type="submit">Quiero ser de los primeros en ser contactado</button>
+        </form>
+        <p id="notice"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('leadForm');
+    const notice = document.getElementById('notice');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      if(!data.email && !data.phone){
+        notice.textContent = "Por favor, deja tu email o tu número de móvil para poder contactarte.";
+        notice.style.color = "#f87171";
+        return;
+      }
+
+      console.log('Datos capturados:', data);
+      form.reset();
+      notice.textContent = "¡Gracias! Te contactaremos pronto para el evento.";
+      notice.style.color = "#22c55e";
+    });
+  </script>
+</body>
+</html>
